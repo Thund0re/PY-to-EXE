@@ -1,68 +1,70 @@
-# Python to Executable Builder
+# ByteForge — Python to EXE Builder
 
-A modern, lightweight graphical desktop utility designed to compile Python scripts into standalone `.exe` executables with automated dependency packaging, real-time logging diagnostics, and customizable output routing.
-
----
-
-## Key Highlights
-
-- **Flexible Output Routing**: Choose between generating a dedicated `portables/` folder or compiling directly within the script directory.
-- **Full PyInstaller Feature Set**:
-  - Single executable (`--onefile`) or directory distribution (`--onedir`).
-  - Windowed mode (`--windowed`) for GUI applications without terminal popups.
-  - Optional UPX compression for smaller binaries.
-  - Custom executable naming with character sanitization.
-  - Support for custom resource packaging (`--add-data`) and hidden imports (`--hidden-import`).
-- **Live Diagnostics Console**:
-  - Non-blocking streaming output with categorized color tags (info, warning, error, command).
-  - One-click log clipboard export and auto-scroll control.
-  - Dedicated scrollbar with responsive auto-resizing.
-- **Thread-Safe Architecture**: Asynchronous build queue prevents Tkinter interface freezes during long compilations.
-- **Windows Process Tree Control**: Clean cancellation that terminates compiler worker trees to avoid locked directory errors.
-- **Config Persistence**: Automatically remembers your favorite flags, window dimensions, and recently built scripts across sessions.
+A lightweight desktop GUI that turns Python scripts into standalone `.exe` files.
+It has a liquid glass look with a cyberpunk feel, live build logs, and options for smaller, faster executables.
 
 ---
 
-## Prerequisites
+## Features
 
-1. **Python 3.8+** installed on your system.
-2. **PyInstaller**:
-   ```bash
-   pip install pyinstaller
-   ```
+- **Liquid glass cyberpunk UI**: neon gradient header, glass cards, glowing accents.
+- **Fast, light builds**: the *Light & Fast* option adds `--optimize=2` and excludes unused standard library modules.
+- **Full PyInstaller control**:
+  - Single file (`--onefile`) or folder (`--onedir`).
+  - Windowed mode (`--windowed`) for apps without a console window.
+  - Optional UPX compression (used only when `upx` is on PATH).
+  - Custom exe name with character cleanup.
+  - Extra data files (`--add-data`) and hidden imports (`--hidden-import`).
+- **Live log console**: color-coded output, copy log, clear log, auto-scroll.
+- **Safe cancel**: stops the PyInstaller process tree.
+- **Build summary**: shows exe size and build time in the log.
+- **Saved settings**: remembers flags, window size, and recent scripts.
+- **Portable clipboard**: uses the Windows clipboard API on Windows, Tk clipboard elsewhere.
 
-*(Optional)* Install `pipreqs` if you want automatic generation of `requirements.txt` from imported project modules:
+See [docs/USAGE.md](docs/USAGE.md) for the full usage guide and build tips.
+
+---
+
+## Requirements
+
+- Python 3.9 or newer.
+- PyInstaller:
+
 ```bash
-pip install pipreqs
+pip install -r requirements.txt
 ```
+
+Optional: `pip install pipreqs` to create `requirements.txt` when a project has none.
 
 ---
 
 ## Quick Start
 
-1. Clone or download this repository.
-2. Launch the application:
-   ```bash
-   python main.py
-   ```
-3. Use the interface to:
-   - Select your target `.py` entrypoint.
-   - (Optional) Select a `.ico` file.
-   - Choose your output destination (`portables/` or script directory).
-   - Configure compilation options as needed.
-   - Click **Build Executable**.
+```bash
+git clone <your-repo-url>
+cd PY-to-EXE
+pip install -r requirements.txt
+python main.py
+```
+
+1. Pick your target `.py` file.
+2. Optional: pick an `.ico` icon.
+3. Choose where the exe goes: `portables/` next to the script, or the script folder.
+4. Set the mode flags. Keep **Light & Fast** on for smaller exes.
+5. Click **Build Executable**.
 
 ---
 
-## Output Structure
+## Output Layout
 
-Depending on your selected output mode:
+| Mode | Result |
+| --- | --- |
+| `portables/` + single file | `<script_dir>/portables/<name>.exe` |
+| `portables/` + folder | `<script_dir>/portables/<name>/<name>.exe` |
+| same folder + single file | `<script_dir>/<name>.exe` |
+| same folder + folder | `<script_dir>/<name>/<name>.exe` |
 
-- **Portables folder (`portables/`)**:
-  - **Single-file mode**: `<script_dir>/portables/<app_name>.exe`
-  - **Directory mode**: `<script_dir>/portables/<app_name>/` (contains executable and associated runtime assets)
-- **Same folder**:
-  - Creates `<script_dir>/<app_name>.exe` directly beside your source code.
+Temporary folders (`.pybuilder_build/`, `.pybuilder_dist/`) and the `.spec` file are removed after each build.
 
 ---
 
@@ -70,8 +72,17 @@ Depending on your selected output mode:
 
 ```text
 PY-to-EXE/
-├── main.py          # Primary application source code
-├── README.md        # Documentation and usage guide
-├── requirements.txt # Python dependencies
-└── .gitignore       # Git exclusion rules
+├── main.py           # Application source
+├── README.md         # Overview
+├── docs/
+│   └── USAGE.md      # Usage guide, options, build tips
+├── requirements.txt  # Dependencies
+├── LICENSE           # MIT license
+└── .gitignore        # Build outputs and local files
 ```
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).
